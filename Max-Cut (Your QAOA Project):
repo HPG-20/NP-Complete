@@ -1,3 +1,34 @@
-This is NP-Hard. It's effectively the optimization version of an NP-Complete problem.Classical computers fail when nodes > 50.
-Quantum Chip (ibm_marrakesh) gave an Approximate solution (01101). 
-This is why "Quantum Optimization" is a trillion-dollar industry.
+// Wheeler-DeWitt "Hardware Safe" Version
+// Uses Manual Decomposition to avoid Angle Errors
+OPENQASM 2.0;
+include "qelib1.inc";
+
+qreg q[3]; // q0,q1 = Clock; q2 = Universe
+creg c[3];
+
+// 1. The Big Bang
+h q[0];
+h q[1];
+
+// 2. The Evolution (Manual CRY Gates)
+
+// Step A: Clock Tick 1 (Control q0, Target q2)
+// Logic: Rotate pi/3 (60 deg) if q0=1
+// Decomposed Sequence:
+ry(0.5236) q[2];       // Rotate +30 deg
+cx q[0], q[2];
+ry(5.7596) q[2];       // Rotate +330 deg (Same as -30)
+cx q[0], q[2];
+
+// Step B: Clock Tick 2 (Control q1, Target q2)
+// Logic: Rotate 2pi/3 (120 deg) if q1=1
+// Decomposed Sequence:
+ry(1.0472) q[2];       // Rotate +60 deg
+cx q[1], q[2];
+ry(5.2360) q[2];       // Rotate +300 deg (Same as -60)
+cx q[1], q[2];
+
+// 3. Measurement
+measure q[0] -> c[0];
+measure q[1] -> c[1];
+measure q[2] -> c[2];
